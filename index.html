@@ -1,0 +1,2788 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUEEN'S CARAT — Haute Joaillerie</title>
+  <meta name="description" content="Where every carat crowns you. Bespoke 18K gold and VVS diamond haute joaillerie crafted by hand." />
+  <meta property="og:title" content="QUEEN'S CARAT — Haute Joaillerie" />
+  <meta property="og:description" content="Where every carat crowns you. Bespoke 18K gold and VVS diamond haute joaillerie crafted by hand." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Luxury Google Fonts: Cinzel Decorative (brand), Great Vibes (script accents), Cormorant Garamond (editorial serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       QUEEN'S CARAT — LUXURY DESIGN SYSTEM
+       Strict Palette:
+         --bg-black:  #0a0708  (Main Canvas)
+         --gold-deep: #d4af37  (Borders, Accents, Buttons)
+         --gold-pale: #f3d98b  (Headings, Shimmer Highlight)
+         --rose-soft: #f4c6cf  (Subtext, Soft Glows)
+         --peach-body:#ffd3b5  (Body Text, Warm Highlights)
+       ========================================================================== */
+    :root {
+      --bg-black: #0a0708;
+      --gold-deep: #d4af37;
+      --gold-pale: #f3d98b;
+      --rose-soft: #f4c6cf;
+      --peach-body: #ffd3b5;
+
+      --gold-hairline: rgba(212, 175, 55, 0.28);
+      --gold-hairline-strong: rgba(243, 217, 139, 0.65);
+      --rose-glow: rgba(244, 198, 207, 0.16);
+      --gold-glow: rgba(212, 175, 55, 0.22);
+
+      --ease-royal: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --font-brand: 'Cinzel Decorative', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-black);
+      color: var(--peach-body);
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--peach-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body.gate-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Hide default cursor only when fine pointer custom cursor is active */
+    html.has-custom-cursor,
+    html.has-custom-cursor body,
+    html.has-custom-cursor a,
+    html.has-custom-cursor button,
+    html.has-custom-cursor [role="button"] {
+      cursor: none !important;
+    }
+
+    ::selection {
+      background: rgba(212, 175, 55, 0.32);
+      color: var(--gold-pale);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-pale);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       SHIMMERING GOLDEN BRAND TYPOGRAPHY
+       ========================================================================== */
+    .brand-shimmer {
+      font-family: var(--font-brand);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      background: linear-gradient(
+        110deg,
+        #d4af37 0%,
+        #f3d98b 24%,
+        #ffd3b5 40%,
+        #f4c6cf 50%,
+        #f3d98b 62%,
+        #d4af37 82%,
+        #f3d98b 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 6.5s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.28)) drop-shadow(0 0 32px rgba(244, 198, 207, 0.14));
+      white-space: nowrap;
+    }
+
+    @keyframes goldShimmer {
+      0%   { background-position: 120% 50%; }
+      100% { background-position: -120% 50%; }
+    }
+
+    .script-accent {
+      font-family: var(--font-script);
+      font-weight: 400;
+      color: var(--rose-soft);
+      letter-spacing: 0.02em;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold-pale) 55%, var(--peach-body) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ==========================================================================
+       SCROLL PROGRESS BAR
+       ========================================================================== */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 900;
+      background: rgba(212, 175, 55, 0.1);
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-pale), var(--rose-soft));
+      transform-origin: left center;
+      transform: scaleX(0);
+      box-shadow: 0 0 12px rgba(243, 217, 139, 0.65);
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       AMBIENT PARTICLE CANVAS & CUSTOM CURSOR
+       ========================================================================== */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .cursor-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+    }
+
+    html.has-custom-cursor .cursor-layer {
+      display: block;
+    }
+
+    .cursor-diamond {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 9px;
+      height: 9px;
+      margin-left: -4.5px;
+      margin-top: -4.5px;
+      background: linear-gradient(135deg, var(--gold-pale), var(--gold-deep));
+      transform: translate3d(-100px, -100px, 0) rotate(45deg);
+      box-shadow:
+        0 0 10px rgba(243, 217, 139, 0.95),
+        0 0 22px rgba(212, 175, 55, 0.6);
+      mix-blend-mode: screen;
+      will-change: transform;
+      transition: opacity 0.25s ease, width 0.2s var(--ease-royal), height 0.2s var(--ease-royal);
+    }
+
+    .cursor-diamond::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border: 1px solid rgba(255, 211, 181, 0.75);
+      mix-blend-mode: difference;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 40px;
+      height: 40px;
+      margin-left: -20px;
+      margin-top: -20px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(244, 198, 207, 0.82);
+      background: rgba(244, 198, 207, 0.04);
+      box-shadow:
+        0 0 18px rgba(244, 198, 207, 0.28),
+        inset 0 0 12px rgba(212, 175, 55, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate3d(-100px, -100px, 0) scale(1);
+      will-change: transform;
+      transition:
+        width 0.35s var(--ease-royal),
+        height 0.35s var(--ease-royal),
+        margin 0.35s var(--ease-royal),
+        background-color 0.35s var(--ease-royal),
+        border-color 0.35s var(--ease-royal),
+        box-shadow 0.35s var(--ease-royal);
+    }
+
+    .cursor-ring-label {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bg-black);
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.22s ease, transform 0.28s var(--ease-royal);
+      pointer-events: none;
+    }
+
+    .cursor-ring.is-view {
+      width: 72px;
+      height: 72px;
+      margin-left: -36px;
+      margin-top: -36px;
+      background: linear-gradient(135deg, rgba(243, 217, 139, 0.94), rgba(244, 198, 207, 0.92));
+      border-color: var(--gold-pale);
+      box-shadow:
+        0 0 28px rgba(212, 175, 55, 0.55),
+        0 0 44px rgba(244, 198, 207, 0.35);
+    }
+
+    .cursor-ring.is-view .cursor-ring-label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cursor-diamond.is-view {
+      opacity: 0;
+    }
+
+    .cursor-ring.is-pressed {
+      transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) scale(0.86);
+    }
+
+    /* ==========================================================================
+       SECTION 1: CINEMATIC INTRO / SOUND GATE SCREEN
+       ========================================================================== */
+    .intro-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(244, 198, 207, 0.08) 0%, rgba(212, 175, 55, 0.04) 28%, rgba(10, 7, 8, 0.98) 68%),
+        var(--bg-black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      transition: opacity 1.1s var(--ease-royal), transform 1.1s var(--ease-royal), visibility 1.1s;
+    }
+
+    .intro-gate.is-exited {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-frame {
+      position: relative;
+      max-width: 680px;
+      width: 100%;
+      padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem);
+      border: 1px solid var(--gold-hairline);
+      background: rgba(10, 7, 8, 0.72);
+      box-shadow: 0 0 90px rgba(212, 175, 55, 0.07), inset 0 0 40px rgba(244, 198, 207, 0.03);
+    }
+
+    .gate-frame::before,
+    .gate-frame::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--gold-pale);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .gate-frame::before {
+      top: 12px;
+      left: 12px;
+      border-width: 1px 0 0 1px;
+    }
+
+    .gate-frame::after {
+      bottom: 12px;
+      right: 12px;
+      border-width: 0 1px 1px 0;
+    }
+
+    .gate-loader-line {
+      width: 140px;
+      height: 1px;
+      margin: 0 auto 2rem;
+      background: rgba(212, 175, 55, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gate-loader-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, var(--gold-pale), var(--rose-soft), transparent);
+      transform: translateX(-100%);
+      animation: gateLoad 1.5s var(--ease-royal) forwards;
+    }
+
+    @keyframes gateLoad {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(0%); }
+    }
+
+    .gate-script {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(10px);
+      animation: blurReveal 1.2s var(--ease-royal) 0.45s forwards;
+    }
+
+    .gate-logo {
+      font-size: clamp(1.75rem, 5.2vw, 3.6rem);
+      line-height: 1.15;
+      margin: 0.45rem 0 1.25rem;
+      opacity: 0;
+      filter: blur(16px);
+      transform: scale(0.96);
+      animation: blurLogoReveal 1.6s var(--ease-royal) 0.75s forwards;
+    }
+
+    @keyframes blurReveal {
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes blurLogoReveal {
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+      }
+    }
+
+    .gate-subtitle {
+      font-size: 1.05rem;
+      color: var(--peach-body);
+      max-width: 34ch;
+      margin: 0 auto 2.4rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: blurReveal 1.1s var(--ease-royal) 1.2s forwards;
+    }
+
+    .gate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: blurReveal 1.1s var(--ease-royal) 1.45s forwards;
+    }
+
+    /* ==========================================================================
+       BUTTON SYSTEM (MAGNETIC LUXURY BUTTONS)
+       ========================================================================== */
+    .btn-gold,
+    .btn-outline {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 46px;
+      padding: 0.75rem 2rem;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+      overflow: hidden;
+      transition:
+        transform 0.35s var(--ease-royal),
+        box-shadow 0.45s var(--ease-royal),
+        border-color 0.35s var(--ease-royal),
+        color 0.35s var(--ease-royal);
+      will-change: transform;
+    }
+
+    .btn-gold {
+      background: linear-gradient(125deg, var(--gold-deep) 0%, var(--gold-pale) 52%, var(--gold-deep) 100%);
+      background-size: 200% 100%;
+      color: var(--bg-black);
+      border: 1px solid var(--gold-pale);
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.22);
+    }
+
+    .btn-gold:hover {
+      background-position: 100% 0%;
+      box-shadow: 0 12px 38px rgba(243, 217, 139, 0.36), 0 0 24px rgba(244, 198, 207, 0.2);
+    }
+
+    .btn-outline {
+      background: rgba(10, 7, 8, 0.55);
+      color: var(--gold-pale);
+      border: 1px solid var(--gold-hairline-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-pale);
+      color: var(--peach-body);
+      box-shadow: 0 0 26px rgba(212, 175, 55, 0.22), inset 0 0 18px rgba(244, 198, 207, 0.08);
+    }
+
+    .btn-gold::after,
+    .btn-outline::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -130%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+      transform: rotate(25deg);
+      transition: left 0.75s var(--ease-royal);
+      pointer-events: none;
+    }
+
+    .btn-gold:hover::after,
+    .btn-outline:hover::after {
+      left: 160%;
+    }
+
+    /* ==========================================================================
+       FLOATING SOUND TOGGLE BUTTON (ALWAYS VISIBLE)
+       ========================================================================== */
+    .sound-toggle {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 850;
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: rgba(10, 7, 8, 0.88);
+      border: 1px solid var(--gold-hairline-strong);
+      color: var(--gold-pale);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(212, 175, 55, 0.16);
+      backdrop-filter: blur(10px);
+      transition: transform 0.35s var(--ease-royal), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .sound-toggle:hover {
+      border-color: var(--gold-pale);
+      box-shadow: 0 10px 32px rgba(212, 175, 55, 0.32), 0 0 20px rgba(244, 198, 207, 0.24);
+    }
+
+    .sound-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .sound-bar {
+      width: 2px;
+      height: 5px;
+      background: var(--gold-pale);
+      border-radius: 2px;
+      transition: height 0.25s ease, opacity 0.25s ease;
+    }
+
+    .sound-toggle.is-playing .sound-bar {
+      animation: soundWave 1.1s ease-in-out infinite;
+    }
+
+    .sound-toggle.is-playing .sound-bar:nth-child(2) { animation-delay: 0.18s; }
+    .sound-toggle.is-playing .sound-bar:nth-child(3) { animation-delay: 0.36s; }
+    .sound-toggle.is-playing .sound-bar:nth-child(4) { animation-delay: 0.54s; }
+
+    .sound-toggle:not(.is-playing) .sound-bar {
+      height: 2px;
+      opacity: 0.45;
+    }
+
+    @keyframes soundWave {
+      0%, 100% { height: 5px; }
+      50%      { height: 16px; }
+    }
+
+    /* ==========================================================================
+       NAVBAR (3-ZONE TOP BAR CONTRACT)
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 600;
+      padding: 1rem clamp(1.25rem, 4vw, 3.5rem);
+      background: linear-gradient(180deg, rgba(10, 7, 8, 0.92) 0%, rgba(10, 7, 8, 0.64) 72%, rgba(10, 7, 8, 0) 100%);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+      transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(10, 7, 8, 0.92);
+      border-bottom-color: var(--gold-hairline);
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .nav-brand {
+      font-size: clamp(0.95rem, 1.5vw, 1.28rem);
+      letter-spacing: 0.16em;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 0.35rem 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-pale));
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.4s var(--ease-royal);
+    }
+
+    .nav-link:hover {
+      color: var(--gold-pale);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .nav-cta {
+      min-height: 40px;
+      padding: 0.5rem 1.35rem;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       SHARED LAYOUT & SCROLL REVEAL UTILITIES
+       ========================================================================== */
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(5rem, 10vw, 9rem) clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .section-divider {
+      width: 100%;
+      max-width: 1280px;
+      height: 1px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, transparent, var(--gold-hairline), transparent);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto clamp(3rem, 6vw, 5rem);
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      margin-bottom: 0.2rem;
+    }
+
+    .section-title {
+      font-family: var(--font-brand);
+      font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+      text-wrap: balance;
+      margin-bottom: 1rem;
+    }
+
+    .section-lead {
+      font-size: 1.12rem;
+      color: var(--rose-soft);
+      max-width: 54ch;
+      margin: 0 auto;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.95s var(--ease-royal), transform 0.95s var(--ease-royal);
+      will-change: opacity, transform;
+    }
+
+    .reveal-mask {
+      overflow: hidden;
+    }
+
+    .reveal-mask-inner {
+      display: block;
+      opacity: 0;
+      transform: translateY(105%);
+      transition: opacity 1s var(--ease-royal), transform 1s var(--ease-royal);
+      will-change: opacity, transform;
+    }
+
+    .is-visible .reveal-mask-inner,
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       SECTION 2: HERO SECTION (PARALLAX + FLOATING JEWELLERY)
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
+      overflow: hidden;
+    }
+
+    .hero-ambient-glow {
+      position: absolute;
+      top: 50%;
+      right: 12%;
+      width: min(62vw, 640px);
+      height: min(62vw, 640px);
+      transform: translateY(-50%);
+      background: radial-gradient(circle, rgba(244, 198, 207, 0.16) 0%, rgba(212, 175, 55, 0.09) 38%, rgba(10, 7, 8, 0) 72%);
+      pointer-events: none;
+      filter: blur(18px);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+
+    .hero-copy {
+      max-width: 600px;
+    }
+
+    .hero-script {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .hero-headline {
+      font-family: var(--font-brand);
+      font-size: clamp(2.25rem, 4.4vw, 3.85rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      text-wrap: balance;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.2rem, 2vw, 1.48rem);
+      font-style: italic;
+      color: var(--rose-soft);
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-description {
+      font-size: 1.12rem;
+      color: var(--peach-body);
+      max-width: 48ch;
+      margin-bottom: 2.4rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .hero-visual-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .hero-orbit-ring {
+      position: absolute;
+      inset: 4%;
+      border-radius: 9999px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      pointer-events: none;
+      animation: orbitSlow 38s linear infinite;
+    }
+
+    .hero-orbit-ring::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      background: var(--gold-pale);
+      transform: rotate(45deg);
+      box-shadow: 0 0 12px var(--gold-pale);
+    }
+
+    .hero-orbit-ring-inner {
+      position: absolute;
+      inset: 11%;
+      border-radius: 9999px;
+      border: 1px solid rgba(244, 198, 207, 0.16);
+      pointer-events: none;
+      animation: orbitSlowReverse 52s linear infinite;
+    }
+
+    @keyframes orbitSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitSlowReverse {
+      from { transform: rotate(360deg); }
+      to   { transform: rotate(0deg); }
+    }
+
+    .hero-jewel-parallax {
+      position: relative;
+      width: min(100%, 470px);
+      aspect-ratio: 1 / 1;
+      will-change: transform;
+      transition: transform 0.25s ease-out;
+    }
+
+    .hero-jewel-float {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 1px solid var(--gold-hairline-strong);
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.88),
+        0 0 60px rgba(212, 175, 55, 0.18),
+        0 0 90px rgba(244, 198, 207, 0.12);
+      animation: heroFloat 7.5s ease-in-out infinite;
+      position: relative;
+      background: radial-gradient(circle at center, rgba(244, 198, 207, 0.08), var(--bg-black));
+    }
+
+    .hero-jewel-float::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 25%, rgba(244, 198, 207, 0.12), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-jewel-float img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 1.2s var(--ease-royal);
+    }
+
+    .hero-jewel-float:hover img {
+      transform: scale(1.1);
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50%      { transform: translateY(-14px) rotate(1.2deg); }
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--rose-soft);
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(180deg, var(--gold-pale), transparent);
+      animation: scrollPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(0.7); opacity: 0.45; }
+      50%      { transform: scaleY(1); opacity: 1; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-copy {
+        margin: 0 auto;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-jewel-parallax {
+        width: min(86vw, 380px);
+      }
+
+      .hero-scroll-hint {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 3: COLLECTION (3D TILT + GOLDEN SHINE SWEEP + ZOOM)
+       ========================================================================== */
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      perspective: 1400px;
+    }
+
+    @media (max-width: 1024px) {
+      .collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .collection-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .product-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.04) 0%, rgba(10, 7, 8, 0.96) 100%);
+      border: 1px solid var(--gold-hairline);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition:
+        transform 0.55s var(--ease-royal),
+        border-color 0.45s var(--ease-royal),
+        box-shadow 0.55s var(--ease-royal);
+      will-change: transform;
+    }
+
+    .product-card:hover {
+      border-color: var(--gold-pale);
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(212, 175, 55, 0.22),
+        0 0 54px rgba(244, 198, 207, 0.1);
+    }
+
+    /* Diagonal golden shine streak passing across card on hover */
+    .product-card::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -130%;
+      width: 55%;
+      height: 220%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(243, 217, 139, 0.06) 35%,
+        rgba(255, 211, 181, 0.26) 50%,
+        rgba(244, 198, 207, 0.08) 65%,
+        transparent 100%
+      );
+      transform: rotate(22deg);
+      transition: left 0.95s var(--ease-royal);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .product-card:hover::before {
+      left: 165%;
+    }
+
+    .product-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgba(244, 198, 207, 0.08), var(--bg-black));
+      border-bottom: 1px solid var(--gold-hairline);
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.25s var(--ease-royal), filter 0.8s ease;
+      will-change: transform;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.08);
+    }
+
+    /* Soft golden light sweep over the jewellery image */
+    .product-light-sweep {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(243, 217, 139, 0.24) 48%,
+        rgba(244, 198, 207, 0.14) 56%,
+        transparent 78%
+      );
+      transform: translateX(-115%);
+      transition: transform 1.15s var(--ease-royal);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .product-card:hover .product-light-sweep {
+      transform: translateX(115%);
+    }
+
+    .image-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 45%, rgba(244, 198, 207, 0.12), var(--bg-black));
+      color: var(--gold-pale);
+    }
+
+    .product-media.is-broken img,
+    .lookbook-media.is-broken img,
+    .hero-jewel-float.is-broken img {
+      display: none;
+    }
+
+    .product-media.is-broken .image-fallback,
+    .lookbook-media.is-broken .image-fallback,
+    .hero-jewel-float.is-broken .image-fallback {
+      display: flex;
+    }
+
+    .product-body {
+      padding: 1.65rem 1.75rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.55rem;
+      transform: translateZ(18px);
+    }
+
+    .product-meta {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .product-name {
+      font-family: var(--font-brand);
+      font-size: 1.24rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--gold-pale);
+      line-height: 1.3;
+    }
+
+    .product-line {
+      font-size: 1rem;
+      color: var(--peach-body);
+      opacity: 0.92;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.1rem;
+      margin-top: 0.6rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .product-price {
+      font-size: 1.18rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-pale);
+      letter-spacing: 0.04em;
+    }
+
+    .product-inspect {
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.3s ease, transform 0.3s var(--ease-royal);
+    }
+
+    .product-card:hover .product-inspect {
+      color: var(--gold-pale);
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       SECTION 4: BRAND STORY (SCRIPT QUOTE + 3 STATS)
+       ========================================================================== */
+    .story-section {
+      position: relative;
+      text-align: center;
+    }
+
+    .story-glow {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      width: min(76vw, 720px);
+      height: 340px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(244, 198, 207, 0.1) 0%, rgba(212, 175, 55, 0.06) 45%, transparent 75%);
+      pointer-events: none;
+      filter: blur(20px);
+    }
+
+    .story-quote {
+      position: relative;
+      font-family: var(--font-script);
+      font-size: clamp(2.25rem, 5.2vw, 4.1rem);
+      line-height: 1.25;
+      max-width: 24ch;
+      margin: 0 auto 2rem;
+      background: linear-gradient(120deg, var(--rose-soft) 0%, var(--gold-pale) 45%, var(--peach-body) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 24px rgba(244, 198, 207, 0.16));
+    }
+
+    .story-prose {
+      max-width: 62ch;
+      margin: 0 auto clamp(3.5rem, 6vw, 4.75rem);
+      font-size: 1.15rem;
+      color: var(--peach-body);
+    }
+
+    .story-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--gold-hairline);
+      border-bottom: 1px solid var(--gold-hairline);
+    }
+
+    .stat-item {
+      padding: clamp(2rem, 4vw, 3rem) 1.5rem;
+      position: relative;
+    }
+
+    .stat-item + .stat-item {
+      border-left: 1px solid var(--gold-hairline);
+    }
+
+    .stat-value {
+      font-family: var(--font-brand);
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      color: var(--gold-pale);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.45rem;
+    }
+
+    .stat-label {
+      font-size: 0.98rem;
+      color: var(--rose-soft);
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 720px) {
+      .story-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-item + .stat-item {
+        border-left: none;
+        border-top: 1px solid var(--gold-hairline);
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 5: HORIZONTAL LOOKBOOK STRIP
+       ========================================================================== */
+    .lookbook-section {
+      padding: clamp(4.5rem, 8vw, 7.5rem) 0;
+      overflow: hidden;
+    }
+
+    .lookbook-header-wrap {
+      max-width: 1280px;
+      margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .lookbook-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lookbook-arrow {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--gold-hairline-strong);
+      color: var(--gold-pale);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s var(--ease-royal);
+    }
+
+    .lookbook-arrow:hover {
+      border-color: var(--gold-pale);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .lookbook-strip {
+      display: flex;
+      gap: clamp(1.25rem, 2.5vw, 2rem);
+      padding: 0 clamp(1.25rem, 4vw, 3rem) 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      user-select: none;
+    }
+
+    .lookbook-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lookbook-slide {
+      flex: 0 0 clamp(280px, 32vw, 410px);
+      scroll-snap-align: start;
+      border: 1px solid var(--gold-hairline);
+      background: rgba(10, 7, 8, 0.94);
+      overflow: hidden;
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .lookbook-slide:hover {
+      border-color: var(--gold-pale);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.18);
+    }
+
+    .lookbook-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gold-hairline);
+    }
+
+    .lookbook-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.3s var(--ease-royal);
+      pointer-events: none;
+    }
+
+    .lookbook-slide:hover .lookbook-media img {
+      transform: scale(1.07);
+    }
+
+    .lookbook-slide:hover .product-light-sweep {
+      transform: translateX(115%);
+    }
+
+    .lookbook-caption {
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .lookbook-title {
+      font-family: var(--font-brand);
+      font-size: 1rem;
+      color: var(--gold-pale);
+      letter-spacing: 0.05em;
+    }
+
+    .lookbook-note {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--rose-soft);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       SECTION 6: CONTACT / FOOTER
+       ========================================================================== */
+    .contact-footer {
+      border-top: 1px solid var(--gold-hairline);
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.07) 0%, rgba(10, 7, 8, 1) 68%);
+    }
+
+    .contact-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 4vw, 3rem) 3rem;
+      text-align: center;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      margin: 2.25rem 0 3.75rem;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--rose-soft);
+    }
+
+    .footer-brand {
+      font-size: 1rem;
+      letter-spacing: 0.16em;
+    }
+
+    /* ==========================================================================
+       PIECE INSPECTION MODAL
+       ========================================================================== */
+    .piece-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(10, 7, 8, 0.88);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s var(--ease-royal), visibility 0.45s;
+    }
+
+    .piece-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .piece-dialog {
+      position: relative;
+      max-width: 920px;
+      width: 100%;
+      background: var(--bg-black);
+      border: 1px solid var(--gold-hairline-strong);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 50px rgba(212, 175, 55, 0.15);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      overflow: hidden;
+      transform: translateY(20px) scale(0.98);
+      transition: transform 0.5s var(--ease-royal);
+    }
+
+    .piece-modal.is-open .piece-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .piece-dialog-media {
+      aspect-ratio: 4 / 3;
+      height: 100%;
+      background: var(--bg-black);
+      border-right: 1px solid var(--gold-hairline);
+    }
+
+    .piece-dialog-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .piece-dialog-body {
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .piece-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--gold-hairline);
+      color: var(--gold-pale);
+      background: rgba(10, 7, 8, 0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .piece-close:hover {
+      border-color: var(--gold-pale);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    @media (max-width: 780px) {
+      .piece-dialog {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .piece-dialog-media {
+        border-right: none;
+        border-bottom: 1px solid var(--gold-hairline);
+      }
+    }
+
+    /* ==========================================================================
+       REDUCED MOTION RESPECT
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .brand-shimmer,
+      .hero-orbit-ring,
+      .hero-orbit-ring-inner,
+      .hero-jewel-float,
+      .hero-scroll-line,
+      .sound-toggle.is-playing .sound-bar,
+      .gate-loader-fill,
+      .gate-script,
+      .gate-logo,
+      .gate-subtitle,
+      .gate-actions {
+        animation: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+
+      .reveal-up,
+      .reveal-mask-inner {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .product-card,
+      .product-media img,
+      .product-light-sweep,
+      .btn-gold,
+      .btn-outline {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="gate-locked">
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Golden Dust & Sparkle Particles Canvas -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Cursor Layer (Desktop Fine Pointer) -->
+  <div class="cursor-layer" aria-hidden="true">
+    <div class="cursor-ring" id="cursor-ring">
+      <span class="cursor-ring-label">View</span>
+    </div>
+    <div class="cursor-diamond" id="cursor-diamond"></div>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 1: CINEMATIC INTRO / SOUND GATE SCREEN
+       ======================================================================== -->
+  <section class="intro-gate" id="intro-gate" aria-label="Welcome to QUEEN'S CARAT">
+    <div class="gate-frame">
+      <div class="gate-loader-line" aria-hidden="true">
+        <div class="gate-loader-fill"></div>
+      </div>
+
+      <span class="script-accent gate-script">Maison de Haute Joaillerie</span>
+      <h1 class="brand-shimmer gate-logo">QUEEN'S CARAT</h1>
+      <p class="gate-subtitle">
+        Hand-forged 18K gold and rare VVS diamonds, composed with quiet radiance and royal poise.
+      </p>
+
+      <div class="gate-actions">
+        <button type="button" class="btn-gold magnetic-btn" id="enter-with-sound" data-cursor="view">
+          Enter with sound
+        </button>
+        <button type="button" class="btn-outline magnetic-btn" id="enter-silently" data-cursor="view">
+          Enter silently
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Sound On/Off Toggle (Always Accessible) -->
+  <button
+    type="button"
+    class="sound-toggle magnetic-btn"
+    id="sound-toggle"
+    aria-label="Toggle ambient music and chime sound"
+    aria-pressed="false"
+    data-cursor="view"
+    title="Toggle Sound"
+  >
+    <span class="sound-bars" aria-hidden="true">
+      <span class="sound-bar"></span>
+      <span class="sound-bar"></span>
+      <span class="sound-bar"></span>
+      <span class="sound-bar"></span>
+    </span>
+  </button>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR (3-Zone Contract)
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="#hero" class="brand-shimmer nav-brand" data-cursor="view">QUEEN'S CARAT</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#collection" class="nav-link" data-cursor="view">Collection</a>
+        <a href="#story" class="nav-link" data-cursor="view">Heritage</a>
+        <a href="#lookbook" class="nav-link" data-cursor="view">Lookbook</a>
+        <a href="#contact" class="nav-link" data-cursor="view">Atelier</a>
+      </nav>
+
+      <a href="#contact" class="btn-outline magnetic-btn nav-cta" data-cursor="view">
+        Private Viewing
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 2: HERO SECTION
+         ====================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="script-accent hero-script reveal-up">Crown Collection</span>
+          <h2 class="hero-headline gold-gradient-text reveal-mask">
+            <span class="reveal-mask-inner">Where every carat crowns you</span>
+          </h2>
+          <p class="hero-tagline reveal-up">
+            Luminous 18K gold silhouettes sculpted around VVS brilliance.
+          </p>
+          <p class="hero-description reveal-up">
+            Each jewel at QUEEN'S CARAT begins as a singular sketch under candlelight—set by master goldsmiths to rest effortlessly against skin like spun gold.
+          </p>
+          <div class="hero-actions reveal-up">
+            <a href="#collection" class="btn-gold magnetic-btn" data-cursor="view">
+              Explore the Collection
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual-stage">
+          <div class="hero-orbit-ring" aria-hidden="true"></div>
+          <div class="hero-orbit-ring-inner" aria-hidden="true"></div>
+
+          <div class="hero-jewel-parallax" id="hero-parallax">
+            <div class="hero-jewel-float" data-cursor="view">
+              <!-- REPLACE IMAGE: Hero centerpiece jewellery photograph (recommended 1:1 square macro on dark background) -->
+              <img
+                src="/src/assets/images/hero_royal_crown_ring_1796903299275.jpg"
+                alt="Royal Crown 18K Gold and Champagne VVS Diamond Ring by QUEEN'S CARAT"
+                referrerPolicy="no-referrer"
+                onerror="this.parentElement.classList.add('is-broken')"
+              />
+              <div class="image-fallback">
+                <span>QUEEN'S CARAT</span>
+                <small>Royal Crown Solitaire</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="hero-scroll-line"></span>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         SECTION 3: COLLECTION (5 UNIQUE MACRO PIECES)
+         ====================================================================== -->
+    <section class="section-shell" id="collection">
+      <header class="section-header reveal-up">
+        <span class="script-accent section-kicker">L'Écrin Royal</span>
+        <h2 class="section-title gold-gradient-text">Signature Collection</h2>
+        <p class="section-lead">
+          Five numbered creations, hand-finished in solid 18K gold and graded VVS diamonds.
+        </p>
+      </header>
+
+      <div class="collection-grid" id="collection-grid">
+        <!-- PRODUCT 1 -->
+        <article
+          class="product-card tilt-card reveal-up"
+          tabindex="0"
+          role="button"
+          data-cursor="view"
+          data-name="The Empress Solitaire"
+          data-category="Ring · 18K Gold"
+          data-line="Pear-cut 2.4ct VVS1 diamond set in hand-burnished yellow gold."
+          data-price="$14,800"
+          data-image="/src/assets/images/product_empress_ring_1796903300169.jpg"
+          data-specs="2.40 ct Pear VVS1 · Solid 18K Yellow Gold · Handcrafted Claw Gallery"
+        >
+          <div class="product-media">
+            <!-- REPLACE IMAGE: Product 1 (Ring) macro photo -->
+            <img
+              src="/src/assets/images/product_empress_ring_1796903300169.jpg"
+              alt="The Empress Solitaire pear-cut diamond ring in 18K gold"
+              referrerPolicy="no-referrer"
+              onerror="this.parentElement.classList.add('is-broken')"
+            />
+            <div class="product-light-sweep" aria-hidden="true"></div>
+            <div class="image-fallback"><span>The Empress Solitaire</span></div>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Ring</span>
+              <span aria-hidden="true">·</span>
+              <span>18K Gold</span>
+            </div>
+            <h3 class="product-name">The Empress Solitaire</h3>
+            <p class="product-line">Pear-cut VVS1 diamond crowned in hand-burnished 18K gold.</p>
+            <div class="product-footer">
+              <!-- REPLACE PRICE: Product 1 price -->
+              <span class="product-price">$14,800</span>
+              <span class="product-inspect">Inspect →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 2 -->
+        <article
+          class="product-card tilt-card reveal-up"
+          tabindex="0"
+          role="button"
+          data-cursor="view"
+          data-name="Aurelia Rivière Collar"
+          data-category="Necklace · 18K Gold"
+          data-line="Graduated marquise and round VVS diamonds articulated for fluid drape."
+          data-price="$28,500"
+          data-image="/src/assets/images/product_aurelia_necklace_1796903301436.jpg"
+          data-specs="9.80 ctw Marquise & Round VVS · 18K Warm Gold · Silk-Articulated Links"
+        >
+          <div class="product-media">
+            <!-- REPLACE IMAGE: Product 2 (Necklace) macro photo -->
+            <img
+              src="/src/assets/images/product_aurelia_necklace_1796903301436.jpg"
+              alt="Aurelia Rivière Collar 18K gold and marquise diamond necklace"
+              referrerPolicy="no-referrer"
+              onerror="this.parentElement.classList.add('is-broken')"
+            />
+            <div class="product-light-sweep" aria-hidden="true"></div>
+            <div class="image-fallback"><span>Aurelia Rivière Collar</span></div>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Necklace</span>
+              <span aria-hidden="true">·</span>
+              <span>18K Gold</span>
+            </div>
+            <h3 class="product-name">Aurelia Rivière Collar</h3>
+            <p class="product-line">Graduated marquise diamonds draped in warm 18K gold.</p>
+            <div class="product-footer">
+              <!-- REPLACE PRICE: Product 2 price -->
+              <span class="product-price">$28,500</span>
+              <span class="product-inspect">Inspect →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 3 -->
+        <article
+          class="product-card tilt-card reveal-up"
+          tabindex="0"
+          role="button"
+          data-cursor="view"
+          data-name="Celestia Drop Earrings"
+          data-category="Earrings · 18K Rose Gold"
+          data-line="Cascading teardrop VVS diamonds suspended in blush 18K rose gold."
+          data-price="$11,200"
+          data-image="/src/assets/images/product_celestia_earrings_1796903301868.jpg"
+          data-specs="4.65 ctw Pear & Brilliant VVS · 18K Rose Gold · Articulated Chandelier"
+        >
+          <div class="product-media">
+            <!-- REPLACE IMAGE: Product 3 (Earrings) macro photo -->
+            <img
+              src="/src/assets/images/product_celestia_earrings_1796903301868.jpg"
+              alt="Celestia Drop Earrings in 18K rose gold and VVS diamonds"
+              referrerPolicy="no-referrer"
+              onerror="this.parentElement.classList.add('is-broken')"
+            />
+            <div class="product-light-sweep" aria-hidden="true"></div>
+            <div class="image-fallback"><span>Celestia Drop Earrings</span></div>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Earrings</span>
+              <span aria-hidden="true">·</span>
+              <span>18K Rose Gold</span>
+            </div>
+            <h3 class="product-name">Celestia Drop Earrings</h3>
+            <p class="product-line">Cascading diamond teardrops in hand-forged 18K rose gold.</p>
+            <div class="product-footer">
+              <!-- REPLACE PRICE: Product 3 price -->
+              <span class="product-price">$11,200</span>
+              <span class="product-inspect">Inspect →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 4 -->
+        <article
+          class="product-card tilt-card reveal-up"
+          tabindex="0"
+          role="button"
+          data-cursor="view"
+          data-name="Sovereign Pavé Cuff"
+          data-category="Bracelet · 18K Gold"
+          data-line="Sculpted hinged bangle ribboned with 240 micro-pavé VVS diamonds."
+          data-price="$19,400"
+          data-image="/src/assets/images/product_sovereign_bracelet_1796903299331.jpg"
+          data-specs="6.10 ctw Micro-Pavé VVS · Satin & Mirror 18K Gold · Concealed Safety Clasp"
+        >
+          <div class="product-media">
+            <!-- REPLACE IMAGE: Product 4 (Bracelet) macro photo -->
+            <img
+              src="/src/assets/images/product_sovereign_bracelet_1796903299331.jpg"
+              alt="Sovereign Pavé Cuff 18K gold diamond bangle bracelet"
+              referrerPolicy="no-referrer"
+              onerror="this.parentElement.classList.add('is-broken')"
+            />
+            <div class="product-light-sweep" aria-hidden="true"></div>
+            <div class="image-fallback"><span>Sovereign Pavé Cuff</span></div>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Bracelet</span>
+              <span aria-hidden="true">·</span>
+              <span>18K Gold</span>
+            </div>
+            <h3 class="product-name">Sovereign Pavé Cuff</h3>
+            <p class="product-line">Sculpted 18K gold cuff ribboned with 240 VVS diamonds.</p>
+            <div class="product-footer">
+              <!-- REPLACE PRICE: Product 4 price -->
+              <span class="product-price">$19,400</span>
+              <span class="product-inspect">Inspect →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 5 -->
+        <article
+          class="product-card tilt-card reveal-up"
+          tabindex="0"
+          role="button"
+          data-cursor="view"
+          data-name="Lumina Heirloom Suite"
+          data-category="Pendant & Tennis · 18K Gold"
+          data-line="Milgrain oval halo pendant paired with a royal diamond tennis bracelet."
+          data-price="$16,900"
+          data-image="/src/assets/images/product_lumina_pendant_1796903301354.jpg"
+          data-specs="5.40 ctw Oval & Round VVS · Hand-Milgrain 18K Gold · Matching Suite"
+        >
+          <div class="product-media">
+            <!-- REPLACE IMAGE: Product 5 (Pendant & Tennis Bracelet) macro photo -->
+            <img
+              src="/src/assets/images/product_lumina_pendant_1796903301354.jpg"
+              alt="Lumina Heirloom Suite 18K gold halo pendant and diamond tennis bracelet"
+              referrerPolicy="no-referrer"
+              onerror="this.parentElement.classList.add('is-broken')"
+            />
+            <div class="product-light-sweep" aria-hidden="true"></div>
+            <div class="image-fallback"><span>Lumina Heirloom Suite</span></div>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Heirloom Suite</span>
+              <span aria-hidden="true">·</span>
+              <span>18K Gold</span>
+            </div>
+            <h3 class="product-name">Lumina Heirloom Suite</h3>
+            <p class="product-line">Oval halo pendant paired with a full diamond tennis clasp.</p>
+            <div class="product-footer">
+              <!-- REPLACE PRICE: Product 5 price -->
+              <span class="product-price">$16,900</span>
+              <span class="product-inspect">Inspect →</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         SECTION 4: BRAND STORY
+         ====================================================================== -->
+    <section class="section-shell story-section" id="story">
+      <div class="story-glow" aria-hidden="true"></div>
+
+      <span class="script-accent section-kicker reveal-up">Our Heritage</span>
+      <blockquote class="story-quote reveal-up">
+        “Every facet captures a quiet coronation—forged for the woman who rules her own light.”
+      </blockquote>
+      <p class="story-prose reveal-up">
+        Founded on the belief that fine jewellery should feel intimate yet sovereign, QUEEN'S CARAT unites century-old bench techniques with modern proportion. Every gold gallery is hand-polished beneath loupe magnification until light glides uninterrupted from metal to stone.
+      </p>
+
+      <div class="story-stats reveal-up">
+        <div class="stat-item">
+          <div class="stat-value">18K Gold</div>
+          <div class="stat-label">Solid Hallmarked Atelier Alloy</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">VVS Diamonds</div>
+          <div class="stat-label">Certified Conflict-Free Brilliance</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">Handmade</div>
+          <div class="stat-label">Crafted by Master Goldsmiths</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         SECTION 5: HORIZONTAL LOOKBOOK STRIP
+         ====================================================================== -->
+    <section class="lookbook-section" id="lookbook" aria-label="Lookbook Gallery">
+      <div class="lookbook-header-wrap reveal-up">
+        <div>
+          <span class="script-accent section-kicker">Nocturne Lookbook</span>
+          <h2 class="section-title gold-gradient-text" style="margin-bottom: 0;">Captured in Rose &amp; Shadow</h2>
+        </div>
+
+        <div class="lookbook-controls">
+          <button type="button" class="lookbook-arrow magnetic-btn" id="lookbook-prev" aria-label="Scroll lookbook left" data-cursor="view">
+            ←
+          </button>
+          <button type="button" class="lookbook-arrow magnetic-btn" id="lookbook-next" aria-label="Scroll lookbook right" data-cursor="view">
+            →
+          </button>
+        </div>
+      </div>
+
+      <div class="lookbook-strip" id="lookbook-strip" tabindex="0" aria-label="Horizontal lookbook strip">
+        <figure class="lookbook-slide" data-cursor="view">
+          <div class="lookbook-media">
+            <!-- REPLACE IMAGE: Lookbook Plate I -->
+            <img src="/src/assets/images/hero_royal_crown_ring_1796903299275.jpg" alt="Plate I — Royal Tiara Solitaire in golden hour shadow" referrerPolicy="no-referrer" onerror="this.parentElement.classList.add('is-broken')" />
+            <div class="product-light-sweep" aria-hidden="true"></div>
+            <div class="image-fallback"><span>Plate I</span></div>
+          </div>
+          <figcaption class="lookbook-caption">
+            <span class="lookbook-title">The Sovereign Crown</span>
+            <span class="lookbook-note">Plate I</span>
+          </figcaption>
+        </figure>
+
+        <figure class="lookbook-slide" data-cursor="view">
+          <div class="lookbook-media">
+            <!-- REPLACE IMAGE: Lookbook Plate II -->
+            <img src="/src/assets/images/product_aurelia_necklace_1796903301436.jpg" alt="Plate II — Aurelia Collar resting on dark obsidian" referrerPolicy="no-referrer" onerror="this.parentElement.classList.add('is-broken')" />
+            <div class="product-light-sweep" aria-hidden="true"></div>
+            <div class="image-fallback"><span>Plate II</span></div>
+          </div>
+          <figcaption class="lookbook-caption">
+            <span class="lookbook-title">Velvet Collar Study</span>
+            <span class="lookbook-note">Plate II</span>
+          </figcaption>
+        </figure>
+
+        <figure class="lookbook-slide" data-cursor="view">
+          <div class="lookbook-media">
+            <!-- REPLACE IMAGE: Lookbook Plate III -->
+            <img src="/src/assets/images/product_celestia_earrings_1796903301868.jpg" alt="Plate III — Celestia Rose Gold Chandelier Drops" referrerPolicy="no-referrer" onerror="this.parentElement.classList.add('is-broken')" />
+            <div class="product-light-sweep" aria-hidden="true"></div>
+            <div class="image-fallback"><span>Plate III</span></div>
+          </div>
+          <figcaption class="lookbook-caption">
+            <span class="lookbook-title">Blush Chandelier</span>
+            <span class="lookbook-note">Plate III</span>
+          </figcaption>
+        </figure>
+
+        <figure class="lookbook-slide" data-cursor="view">
+          <div class="lookbook-media">
+            <!-- REPLACE IMAGE: Lookbook Plate IV -->
+            <img src="/src/assets/images/product_empress_ring_1796903300169.jpg" alt="Plate IV — Empress Pear Solitaire macro refraction" referrerPolicy="no-referrer" onerror="this.parentElement.classList.add('is-broken')" />
+            <div class="product-light-sweep" aria-hidden="true"></div>
+            <div class="image-fallback"><span>Plate IV</span></div>
+          </div>
+          <figcaption class="lookbook-caption">
+            <span class="lookbook-title">Pear Fire Macro</span>
+            <span class="lookbook-note">Plate IV</span>
+          </figcaption>
+        </figure>
+
+        <figure class="lookbook-slide" data-cursor="view">
+          <div class="lookbook-media">
+            <!-- REPLACE IMAGE: Lookbook Plate V -->
+            <img src="/src/assets/images/product_sovereign_bracelet_1796903299331.jpg" alt="Plate V — Sovereign Hinged Cuff on volcanic slate" referrerPolicy="no-referrer" onerror="this.parentElement.classList.add('is-broken')" />
+            <div class="product-light-sweep" aria-hidden="true"></div>
+            <div class="image-fallback"><span>Plate V</span></div>
+          </div>
+          <figcaption class="lookbook-caption">
+            <span class="lookbook-title">Sculpted Pavé Arc</span>
+            <span class="lookbook-note">Plate V</span>
+          </figcaption>
+        </figure>
+
+        <figure class="lookbook-slide" data-cursor="view">
+          <div class="lookbook-media">
+            <!-- REPLACE IMAGE: Lookbook Plate VI -->
+            <img src="/src/assets/images/product_lumina_pendant_1796903301354.jpg" alt="Plate VI — Lumina Pendant and Tennis Suite" referrerPolicy="no-referrer" onerror="this.parentElement.classList.add('is-broken')" />
+            <div class="product-light-sweep" aria-hidden="true"></div>
+            <div class="image-fallback"><span>Plate VI</span></div>
+          </div>
+          <figcaption class="lookbook-caption">
+            <span class="lookbook-title">Midnight Milgrain</span>
+            <span class="lookbook-note">Plate VI</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SECTION 6: CONTACT / FOOTER
+       ======================================================================== -->
+  <footer class="contact-footer" id="contact">
+    <div class="contact-inner reveal-up">
+      <span class="script-accent section-kicker">Private Concierge</span>
+      <h2 class="section-title gold-gradient-text">Reserve a Private Viewing</h2>
+      <p class="section-lead">
+        Speak directly with our gemologists for bespoke commissions, sizing guidance, or private salon appointments.
+      </p>
+
+      <div class="contact-actions">
+        <!-- REPLACE CONTACT: Update the WhatsApp phone number (replace 15550192837 with your country code + number) -->
+        <a
+          href="https://wa.me/15550192837?text=Hello%20QUEEN'S%20CARAT%2C%20I%20would%20like%20to%20inquire%20about%20a%20piece."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold magnetic-btn"
+          data-cursor="view"
+        >
+          WhatsApp Atelier
+        </a>
+
+        <!-- REPLACE CONTACT: Update the Instagram profile URL (replace queenscarat.atelier with your handle) -->
+        <a
+          href="https://instagram.com/queenscarat.atelier"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline magnetic-btn"
+          data-cursor="view"
+        >
+          Instagram Salon
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="brand-shimmer footer-brand">QUEEN'S CARAT</span>
+        <span>Where every carat crowns you · Crafted in 18K Gold &amp; VVS Diamonds</span>
+        <span>© <span id="footer-year">2026</span> QUEEN'S CARAT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PRODUCT INSPECTION MODAL
+       ======================================================================== -->
+  <div class="piece-modal" id="piece-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="piece-dialog">
+      <button type="button" class="piece-close" id="modal-close" aria-label="Close piece details" data-cursor="view">✕</button>
+      <div class="piece-dialog-media" style="position: relative;">
+        <img id="modal-image" src="" alt="" referrerPolicy="no-referrer" onerror="this.parentElement.classList.add('is-broken')" />
+        <div class="image-fallback"><span>QUEEN'S CARAT</span></div>
+      </div>
+      <div class="piece-dialog-body">
+        <div class="product-meta" id="modal-category"></div>
+        <h3 class="product-name" id="modal-title" style="font-size: 1.65rem;"></h3>
+        <p class="product-line" id="modal-line" style="flex: 0;"></p>
+        <p style="font-size: 0.94rem; color: var(--rose-soft);" id="modal-specs"></p>
+        <div class="product-price" id="modal-price" style="font-size: 1.45rem; margin: 0.4rem 0 0.6rem;"></div>
+        <div>
+          <!-- REPLACE CONTACT: WhatsApp number below is synced automatically or update 15550192837 -->
+          <a id="modal-whatsapp" href="https://wa.me/15550192837" target="_blank" rel="noopener noreferrer" class="btn-gold magnetic-btn" data-cursor="view">
+            Inquire on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE JAVASCRIPT (AUDIO, PARTICLES, CURSOR, TILT, SCROLL)
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+      const hasFinePointer = window.matchMedia('(pointer: fine)').matches && !isTouchDevice;
+
+      document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+
+      /* ======================================================================
+         1. WEB AUDIO SYNTHESIZER (DREAMY PAD + BELL CHIMES + HOVER/CLICK SFX)
+         ====================================================================== */
+      class LuxuryAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.master = null;
+          this.isPlaying = false;
+          this.padTimer = null;
+          this.chimeTimer = null;
+          this.chordIndex = 0;
+          this.lastHoverAt = 0;
+
+          // Warm velvet chord voicings (Fmaj9 -> Dm9 -> Bbmaj7 -> C6/9)
+          this.chords = [
+            [174.61, 220.00, 261.63, 329.63, 392.00],
+            [146.83, 220.00, 261.63, 329.63, 349.23],
+            [116.54, 174.61, 220.00, 293.66, 349.23],
+            [130.81, 196.00, 220.00, 293.66, 329.63]
+          ];
+          // Delicate upper pentatonic bell notes
+          this.bells = [659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98];
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            this.ctx = new AudioCtx();
+            this.master = this.ctx.createGain();
+            this.master.gain.value = 0.0001;
+            this.master.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          return true;
+        }
+
+        start() {
+          if (!this.ensureContext()) return;
+          if (this.isPlaying) return;
+          this.isPlaying = true;
+          const now = this.ctx.currentTime;
+          this.master.gain.cancelScheduledValues(now);
+          this.master.gain.setValueAtTime(Math.max(this.master.gain.value, 0.0001), now);
+          this.master.gain.exponentialRampToValueAtTime(0.32, now + 1.8);
+
+          this.schedulePadChord();
+          this.padTimer = setInterval(() => this.schedulePadChord(), 6200);
+          this.scheduleRandomBell();
+          this.updateToggleUI();
+        }
+
+        stop() {
+          this.isPlaying = false;
+          if (this.padTimer) clearInterval(this.padTimer);
+          if (this.chimeTimer) clearTimeout(this.chimeTimer);
+          this.padTimer = null;
+          this.chimeTimer = null;
+
+          if (this.ctx && this.master) {
+            const now = this.ctx.currentTime;
+            this.master.gain.cancelScheduledValues(now);
+            this.master.gain.setValueAtTime(Math.max(this.master.gain.value, 0.0001), now);
+            this.master.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+          }
+          this.updateToggleUI();
+        }
+
+        toggle() {
+          if (this.isPlaying) {
+            this.stop();
+          } else {
+            this.start();
+            this.playClickChime();
+          }
+        }
+
+        updateToggleUI() {
+          const btn = document.getElementById('sound-toggle');
+          if (!btn) return;
+          btn.classList.toggle('is-playing', this.isPlaying);
+          btn.setAttribute('aria-pressed', String(this.isPlaying));
+        }
+
+        schedulePadChord() {
+          if (!this.isPlaying || !this.ctx) return;
+          const chord = this.chords[this.chordIndex % this.chords.length];
+          this.chordIndex++;
+          const now = this.ctx.currentTime;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(760, now);
+          filter.Q.value = 0.7;
+          filter.connect(this.master);
+
+          chord.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            osc.detune.setValueAtTime((idx - 2) * 3.5, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.055 / chord.length * 3.2, now + 2.1);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 7.2);
+
+            osc.connect(gain);
+            gain.connect(filter);
+            osc.start(now);
+            osc.stop(now + 7.4);
+          });
+        }
+
+        scheduleRandomBell() {
+          if (!this.isPlaying || !this.ctx) return;
+          const freq = this.bells[Math.floor(Math.random() * this.bells.length)];
+          this.playBellNote(freq, 0.045, 3.4);
+          const nextDelay = 2400 + Math.random() * 2600;
+          this.chimeTimer = setTimeout(() => this.scheduleRandomBell(), nextDelay);
+        }
+
+        playBellNote(freq, peakGain, duration) {
+          if (!this.ctx || !this.master) return;
+          const now = this.ctx.currentTime;
+
+          const osc = this.ctx.createOscillator();
+          const harmonic = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          harmonic.type = 'sine';
+          harmonic.frequency.setValueAtTime(freq * 2.0, now);
+
+          const harmonicGain = this.ctx.createGain();
+          harmonicGain.gain.value = 0.22;
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peakGain, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          harmonic.connect(harmonicGain);
+          harmonicGain.connect(gain);
+          gain.connect(this.master);
+
+          osc.start(now);
+          harmonic.start(now);
+          osc.stop(now + duration + 0.05);
+          harmonic.stop(now + duration + 0.05);
+        }
+
+        playHoverChime() {
+          if (!this.isPlaying) return;
+          const nowMs = performance.now();
+          if (nowMs - this.lastHoverAt < 130) return;
+          this.lastHoverAt = nowMs;
+          const freq = this.bells[Math.floor(Math.random() * 4) + 2];
+          this.playBellNote(freq * 1.5, 0.025, 0.65);
+        }
+
+        playClickChime() {
+          if (!this.isPlaying) return;
+          this.playBellNote(1318.51, 0.042, 0.95);
+          setTimeout(() => {
+            if (this.isPlaying) this.playBellNote(1760.0, 0.032, 1.15);
+          }, 65);
+        }
+      }
+
+      const audio = new LuxuryAudioEngine();
+
+      /* ======================================================================
+         2. INTRO GATE & FLOATING SOUND TOGGLE
+         ====================================================================== */
+      const gate = document.getElementById('intro-gate');
+      const enterWithSoundBtn = document.getElementById('enter-with-sound');
+      const enterSilentlyBtn = document.getElementById('enter-silently');
+      const soundToggleBtn = document.getElementById('sound-toggle');
+
+      function dismissGate(withSound) {
+        if (withSound) {
+          audio.start();
+          audio.playClickChime();
+        }
+        gate.classList.add('is-exited');
+        document.body.classList.remove('gate-locked');
+        setTimeout(() => {
+          gate.setAttribute('aria-hidden', 'true');
+        }, 1100);
+      }
+
+      enterWithSoundBtn.addEventListener('click', () => dismissGate(true));
+      enterSilentlyBtn.addEventListener('click', () => dismissGate(false));
+      soundToggleBtn.addEventListener('click', () => audio.toggle());
+
+      // Hover & click crystal chimes on interactive targets
+      document.querySelectorAll('a, button, .product-card, .lookbook-slide').forEach((el) => {
+        el.addEventListener('mouseenter', () => audio.playHoverChime());
+        el.addEventListener('click', () => audio.playClickChime());
+      });
+
+      /* ======================================================================
+         3. GOLDEN DUST & SPARKLE PARTICLES + TRAIL CANVAS
+         ====================================================================== */
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const pointer = { x: width * 0.5, y: height * 0.5, active: false, vx: 0, vy: 0 };
+      const dustMotes = [];
+      const sparkles = [];
+      const palette = ['#d4af37', '#f3d98b', '#f4c6cf', '#ffd3b5'];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initDust() {
+        dustMotes.length = 0;
+        const count = Math.min(68, Math.max(32, Math.floor((width * height) / 24000)));
+        for (let i = 0; i < count; i++) {
+          dustMotes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.7 + Math.random() * 1.8,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -0.08 - Math.random() * 0.22,
+            alpha: 0.22 + Math.random() * 0.52,
+            phase: Math.random() * Math.PI * 2,
+            color: palette[i % palette.length]
+          });
+        }
+      }
+
+      function spawnSparkle(x, y, burst = 1) {
+        if (reducedMotion) return;
+        for (let i = 0; i < burst; i++) {
+          if (sparkles.length > 90) sparkles.shift();
+          const angle = Math.random() * Math.PI * 2;
+          const speed = burst > 1 ? (0.4 + Math.random() * 1.8) : (0.15 + Math.random() * 0.55);
+          sparkles.push({
+            x: x + (Math.random() - 0.5) * 8,
+            y: y + (Math.random() - 0.5) * 8,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.15,
+            size: 1.5 + Math.random() * 2.4,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.02,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      function drawDiamondSparkle(x, y, s, alpha, color) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.moveTo(x, y - s * 1.7);
+        ctx.lineTo(x + s * 0.45, y - s * 0.45);
+        ctx.lineTo(x + s * 1.7, y);
+        ctx.lineTo(x + s * 0.45, y + s * 0.45);
+        ctx.lineTo(x, y + s * 1.7);
+        ctx.lineTo(x - s * 0.45, y + s * 0.45);
+        ctx.lineTo(x - s * 1.7, y);
+        ctx.lineTo(x - s * 0.45, y - s * 0.45);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function renderParticles(time) {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < dustMotes.length; i++) {
+          const m = dustMotes[i];
+          if (!reducedMotion) {
+            m.x += m.vx;
+            m.y += m.vy;
+
+            if (pointer.active) {
+              const dx = pointer.x - m.x;
+              const dy = pointer.y - m.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 170 && dist > 1) {
+                const pull = (1 - dist / 170) * 0.28;
+                m.x += (dx / dist) * pull;
+                m.y += (dy / dist) * pull;
+              }
+            }
+
+            if (m.y < -10) m.y = height + 10;
+            if (m.x < -10) m.x = width + 10;
+            if (m.x > width + 10) m.x = -10;
+          }
+
+          const twinkle = reducedMotion ? 1 : (0.65 + 0.35 * Math.sin(time * 0.0018 + m.phase));
+          ctx.save();
+          ctx.globalAlpha = m.alpha * twinkle;
+          ctx.fillStyle = m.color;
+          ctx.shadowColor = m.color;
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const s = sparkles[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.life -= s.decay;
+          if (s.life <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          drawDiamondSparkle(s.x, s.y, s.size * s.life, s.life * 0.9, s.color);
+        }
+
+        if (!reducedMotion) {
+          requestAnimationFrame(renderParticles);
+        }
+      }
+
+      resizeCanvas();
+      initDust();
+      if (reducedMotion) {
+        renderParticles(0);
+      } else {
+        requestAnimationFrame(renderParticles);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initDust();
+        if (reducedMotion) renderParticles(0);
+      });
+
+      /* ======================================================================
+         4. CUSTOM CURSOR (DESKTOP) + TAP SPARKLES (TOUCH)
+         ====================================================================== */
+      const diamondEl = document.getElementById('cursor-diamond');
+      const ringEl = document.getElementById('cursor-ring');
+      let mouseX = -100;
+      let mouseY = -100;
+      let ringX = -100;
+      let ringY = -100;
+      let lastTrailTime = 0;
+
+      if (hasFinePointer) {
+        document.documentElement.classList.add('has-custom-cursor');
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          pointer.x = mouseX;
+          pointer.y = mouseY;
+          pointer.active = true;
+
+          diamondEl.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) rotate(45deg)`;
+
+          const now = performance.now();
+          if (now - lastTrailTime > 36) {
+            spawnSparkle(mouseX, mouseY, 1);
+            lastTrailTime = now;
+          }
+        }, { passive: true });
+
+        window.addEventListener('mousedown', () => {
+          ringEl.classList.add('is-pressed');
+          spawnSparkle(mouseX, mouseY, 6);
+        });
+
+        window.addEventListener('mouseup', () => {
+          ringEl.classList.remove('is-pressed');
+        });
+
+        document.addEventListener('mouseleave', () => {
+          pointer.active = false;
+          diamondEl.style.opacity = '0';
+          ringEl.style.opacity = '0';
+        });
+
+        document.addEventListener('mouseenter', () => {
+          diamondEl.style.opacity = '';
+          ringEl.style.opacity = '1';
+        });
+
+        // Grow into "View" label over products, links, and buttons
+        document.addEventListener('mouseover', (e) => {
+          const target = e.target.closest('[data-cursor="view"], a, button, .product-card');
+          if (target) {
+            ringEl.classList.add('is-view');
+            diamondEl.classList.add('is-view');
+          }
+        });
+
+        document.addEventListener('mouseout', (e) => {
+          const fromTarget = e.target.closest('[data-cursor="view"], a, button, .product-card');
+          const toTarget = e.relatedTarget ? e.relatedTarget.closest('[data-cursor="view"], a, button, .product-card') : null;
+          if (fromTarget && !toTarget) {
+            ringEl.classList.remove('is-view');
+            diamondEl.classList.remove('is-view');
+          }
+        });
+
+        function animateCursorRing() {
+          ringX += (mouseX - ringX) * 0.16;
+          ringY += (mouseY - ringY) * 0.16;
+          const scale = ringEl.classList.contains('is-pressed') ? 0.88 : 1;
+          ringEl.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) scale(${scale})`;
+          requestAnimationFrame(animateCursorRing);
+        }
+        requestAnimationFrame(animateCursorRing);
+      } else {
+        // Touch device fallback: tap sparkles
+        window.addEventListener('touchstart', (e) => {
+          const touch = e.touches[0];
+          if (!touch) return;
+          pointer.x = touch.clientX;
+          pointer.y = touch.clientY;
+          pointer.active = true;
+          spawnSparkle(touch.clientX, touch.clientY, 10);
+        }, { passive: true });
+      }
+
+      /* ======================================================================
+         5. MAGNETIC BUTTONS, 3D CARD TILT & HERO PARALLAX
+         ====================================================================== */
+      if (hasFinePointer && !reducedMotion) {
+        document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.28;
+            btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate3d(0, 0, 0)';
+          });
+        });
+
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            const rotY = px * 11;
+            const rotX = -py * 11;
+            card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+        });
+
+        const heroSection = document.getElementById('hero');
+        const heroParallax = document.getElementById('hero-parallax');
+        let heroMouseX = 0;
+        let heroMouseY = 0;
+        let heroScrollY = 0;
+
+        const applyHeroTransform = () => {
+          heroParallax.style.transform = `translate3d(${heroMouseX}px, ${heroMouseY + heroScrollY}px, 0)`;
+        };
+
+        heroSection.addEventListener('mousemove', (e) => {
+          heroMouseX = (e.clientX / window.innerWidth - 0.5) * 20;
+          heroMouseY = (e.clientY / window.innerHeight - 0.5) * 20;
+          applyHeroTransform();
+        });
+
+        window.addEventListener('scroll', () => {
+          const st = window.scrollY || document.documentElement.scrollTop;
+          if (st < window.innerHeight * 1.2) {
+            heroScrollY = st * 0.08;
+            applyHeroTransform();
+          }
+        }, { passive: true });
+      }
+
+      /* ======================================================================
+         6. SCROLL PROGRESS BAR, HEADER STATE & SCROLL REVEALS
+         ====================================================================== */
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const siteHeader = document.getElementById('site-header');
+
+      function updateScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        progressBar.style.transform = `scaleX(${progress})`;
+        siteHeader.classList.toggle('is-scrolled', scrollTop > 40);
+      }
+
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+
+      // Staggered Intersection Observer for smooth editorial reveals
+      const revealEls = document.querySelectorAll('.reveal-up, .reveal-mask');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach((el, idx) => {
+          if (el.classList.contains('product-card')) {
+            el.style.transitionDelay = `${(idx % 3) * 90}ms`;
+          }
+          observer.observe(el);
+        });
+      }
+
+      /* ======================================================================
+         7. HORIZONTAL LOOKBOOK STRIP (ARROWS + DRAG TO SCROLL)
+         ====================================================================== */
+      const strip = document.getElementById('lookbook-strip');
+      const prevBtn = document.getElementById('lookbook-prev');
+      const nextBtn = document.getElementById('lookbook-next');
+
+      prevBtn.addEventListener('click', () => {
+        strip.scrollBy({ left: -380, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+      nextBtn.addEventListener('click', () => {
+        strip.scrollBy({ left: 380, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      let isDragging = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+
+      strip.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.pageX - strip.offsetLeft;
+        startScrollLeft = strip.scrollLeft;
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      strip.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const x = e.pageX - strip.offsetLeft;
+        strip.scrollLeft = startScrollLeft - (x - startX) * 1.25;
+      });
+
+      /* ======================================================================
+         8. PRODUCT INSPECTION MODAL
+         ====================================================================== */
+      const modal = document.getElementById('piece-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalImage = document.getElementById('modal-image');
+      const modalCategory = document.getElementById('modal-category');
+      const modalTitle = document.getElementById('modal-title');
+      const modalLine = document.getElementById('modal-line');
+      const modalSpecs = document.getElementById('modal-specs');
+      const modalPrice = document.getElementById('modal-price');
+      const modalWhatsapp = document.getElementById('modal-whatsapp');
+
+      function openPieceFromData(data) {
+        modalImage.parentElement.classList.remove('is-broken');
+        modalImage.src = data.image || '';
+        modalImage.alt = data.name || '';
+        modalCategory.textContent = data.category || '';
+        modalTitle.textContent = data.name || '';
+        modalLine.textContent = data.line || '';
+        modalSpecs.textContent = data.specs || '';
+        modalPrice.textContent = data.price || '';
+
+        /* REPLACE CONTACT: Update 15550192837 with your WhatsApp business number */
+        const msg = encodeURIComponent(`Hello QUEEN'S CARAT, I would like to inquire about "${data.name}" (${data.price}).`);
+        modalWhatsapp.href = `https://wa.me/15550192837?text=${msg}`;
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        modalClose.focus();
+      }
+
+      function openPieceModal(card) {
+        openPieceFromData({
+          name: card.dataset.name,
+          category: card.dataset.category,
+          line: card.dataset.line,
+          price: card.dataset.price,
+          specs: card.dataset.specs,
+          image: card.dataset.image
+        });
+      }
+
+      function closePieceModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      const productCards = Array.from(document.querySelectorAll('.product-card'));
+      productCards.forEach((card) => {
+        card.addEventListener('click', () => openPieceModal(card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPieceModal(card);
+          }
+        });
+      });
+
+      const heroJewel = document.querySelector('.hero-jewel-float');
+      if (heroJewel) {
+        heroJewel.addEventListener('click', () => {
+          openPieceFromData({
+            name: 'The Royal Crown Tiara Ring',
+            category: 'Hero Masterpiece · 18K Gold',
+            line: 'Archival crown filigree cradling a champagne VVS1 diamond solitaire.',
+            price: '$24,500',
+            specs: '3.10 ct Champagne VVS1 · Hand-Filigreed 18K Yellow Gold · Atelier Numbered',
+            image: '/src/assets/images/hero_royal_crown_ring_1796903299275.jpg'
+          });
+        });
+      }
+
+      const lookbookSlideMap = [null, 1, 2, 0, 3, 4];
+      let dragMoved = false;
+      strip.addEventListener('mousedown', () => { dragMoved = false; });
+      strip.addEventListener('mousemove', () => { if (isDragging) dragMoved = true; });
+
+      document.querySelectorAll('.lookbook-slide').forEach((slide, idx) => {
+        slide.addEventListener('click', () => {
+          if (dragMoved) return;
+          const mappedIdx = lookbookSlideMap[idx];
+          if (mappedIdx === null) {
+            heroJewel?.click();
+          } else if (productCards[mappedIdx]) {
+            openPieceModal(productCards[mappedIdx]);
+          }
+        });
+      });
+
+      modalClose.addEventListener('click', closePieceModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closePieceModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closePieceModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

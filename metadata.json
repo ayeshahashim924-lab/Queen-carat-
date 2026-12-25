@@ -1,0 +1,8 @@
+{
+  "name": "QUEEN'S CARAT",
+  "description": "Haute joaillerie luxury jewellery house — Where every carat crowns you.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
